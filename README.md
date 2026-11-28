@@ -69,7 +69,7 @@ messmeter/
 │       ├── App.jsx          routes (navigation)
 │       └── index.css        Tailwind styles
 ├── ml/                      forecasting experiments (Week 5)
-├── scripts/                 seed_users.py (demo accounts); simulated data generator later
+├── scripts/                 seed_users.py (seeded accounts); simulated data generator later
 ├── docs/                    architecture, setup report, Git workflow, planning documents
 ├── docker-compose.yml       local PostgreSQL
 └── .env.example             template for environment variables
@@ -103,7 +103,7 @@ npm run dev
 # 4. Database - in a third terminal (the API needs it for login)
 docker compose up -d db
 
-# 5. Demo accounts (prints a random password for each, once)
+# 5. Seeded accounts (prints a random password for each, once)
 python scripts/seed_users.py
 ```
 
@@ -152,3 +152,5 @@ See `docs/planning/` for the blueprint and the 6-week development plan.
   endpoints for `leftovers` (`/api/leftovers`) and meal updates (`PATCH /api/meals/{meal_id}`), added live `SELECT 1`
   database connectivity verification to `GET /api/health`, and verified with 49 automated tests (100% pass rate).
   Details in [`docs/DATABASE.md`](docs/DATABASE.md).
+- **Phase 1, Day 11:** frontend and backend integration: connected the new Login, Landing, Kitchen Operations, Admin, Analytics, and Student Check-in designs to FastAPI REST APIs with JWT authentication, daily menu auto-generation, cut-off deadline filtering, and live error/loading states.
+- **Phase 1, Day 12:** testing and debugging: fixed `test_forecast.py` (`db_session` fixture and `Meal` JSON serialization) and unused state warnings in `KitchenPage.jsx`; verified **49 / 49** backend `pytest` tests passing, `oxlint` passing with 0 errors, and `vite build` succeeding. Details in [`docs/DAY12_TESTING_REPORT.md`](docs/DAY12_TESTING_REPORT.md).

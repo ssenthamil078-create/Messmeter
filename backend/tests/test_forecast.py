@@ -1,5 +1,6 @@
 """Unit & integration tests for Module M7 (Headcount Forecast) and Module M8 (Portion Planner)."""
 from datetime import date, datetime, timedelta, timezone
+import json
 
 from app.api import forecast as forecast_api
 from app.models.checkin import AttendanceStatus, Checkin
@@ -28,7 +29,7 @@ def test_calculate_portion_plan():
     assert plan[1].recommended_total == "15 L"
 
 
-def test_forecast_generation_and_recalculation(db):
+def test_forecast_generation_and_recalculation(db_session):
     # Create 4 active students
     students = []
     for i in range(4):
@@ -39,27 +40,27 @@ def test_forecast_generation_and_recalculation(db):
             role=Role.student,
             is_active=True,
         )
-        db.add(u)
+        db_session.add(u)
         students.append(u)
-    db.commit()
+    db_session.commit()
 
     meal = Meal(
         date=date.today(),
         meal_type=MealType.lunch,
-        dishes=["Rice", "Dal"],
-        portion_sizes={"Rice": "0.25 kg", "Dal": "0.15 L"},
+        menu_items=json.dumps(["Rice", "Dal"]),
+        portion_sizes=json.dumps({"Rice": "0.25 kg", "Dal": "0.15 L"}),
         cutoff_time=datetime.now(timezone.utc) + timedelta(hours=2),
     )
-    db.add(meal)
-    db.commit()
+    db_session.add(meal)
+    db_session.commit()
 
     # 2 eating, 1 skipping, 1 non-responder
-    db.add(Checkin(user_id=students[0].id, meal_id=meal.id, status=AttendanceStatus.eating))
-    db.add(Checkin(user_id=students[1].id, meal_id=meal.id, status=AttendanceStatus.eating))
-    db.add(Checkin(user_id=students[2].id, meal_id=meal.id, status=AttendanceStatus.skipping))
-    db.commit()
+    db_session.add(Checkin(user_id=students[0].id, meal_id=meal.id, status=AttendanceStatus.eating))
+    db_session.add(Checkin(user_id=students[1].id, meal_id=meal.id, status=AttendanceStatus.eating))
+    db_session.add(Checkin(user_id=students[2].id, meal_id=meal.id, status=AttendanceStatus.skipping))
+    db_session.commit()
 
-    fc = forecast_api.get_meal_forecast(meal.id, db=db)
+    fc = forecast_api.get_meal_forecast(meal.id, db=db_session)
     assert fc.meal_id == meal.id
     assert fc.confirmed_eating == 2
     assert fc.confirmed_skipping == 1
@@ -70,9 +71,9 @@ def test_forecast_generation_and_recalculation(db):
     assert len(fc.portion_targets) == 2
 
     # 4th student responds eating -> recalculation updates forecast
-    db.add(Checkin(user_id=students[3].id, meal_id=meal.id, status=AttendanceStatus.eating))
-    db.commit()
+    db_session.add(Checkin(user_id=students[3].id, meal_id=meal.id, status=AttendanceStatus.eating))
+    db_session.commit()
 
-    fc2 = forecast_api.recalculate_meal_forecast(meal.id, db=db)
+    fc2 = forecast_api.recalculate_meal_forecast(meal.id, db=db_session)
     assert fc2.confirmed_eating == 3
     assert fc2.predicted >= 3

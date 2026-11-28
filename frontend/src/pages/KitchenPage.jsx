@@ -57,7 +57,6 @@ export default function KitchenPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [lastRefresh, setLastRefresh] = useState('Just now')
 
   const loadData = useCallback(async (showNotice = false) => {
     try {
@@ -87,7 +86,6 @@ export default function KitchenPage() {
       )
       setSummaries(summaryMap)
       setForecasts(forecastMap)
-      setLastRefresh(new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' }).format(new Date()))
       setError('')
       if (showNotice) setNotice('Live counts and forecasts refreshed from the backend.')
     } catch (err) {
