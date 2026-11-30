@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, ChefHat, Clock3, Leaf, Menu, ShieldCheck, X } from 'lucide-react'
 import { HOME_BY_ROLE } from '../context/roles'
@@ -33,12 +33,8 @@ const features = [
 
 export default function HomePage() {
   const { user, logout } = useAuth()
-  const [mealIndex, setMealIndex] = useState(0)
+  const [mealIndex] = useState(() => Math.floor(Math.random() * meals.length))
   const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    setMealIndex(Math.floor(Math.random() * meals.length))
-  }, [])
 
   const dashboardPath = user ? HOME_BY_ROLE[user.role] || '/student' : '/login'
 

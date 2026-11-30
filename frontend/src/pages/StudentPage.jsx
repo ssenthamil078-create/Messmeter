@@ -142,6 +142,7 @@ export default function StudentPage() {
             onClick={() => setMenuOpen((o) => !o)}
             className="rounded-lg p-2 text-[#e5e3dc] transition hover:text-[#f3bf3b] md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
@@ -162,9 +163,14 @@ export default function StudentPage() {
                 </Link>
               )}
               {user?.role === 'admin' && (
-                <Link to="/admin" onClick={() => setMenuOpen(false)} className="py-1.5 text-[#e5e3dc]">
-                  Admin
-                </Link>
+                <>
+                  <Link to="/admin" onClick={() => setMenuOpen(false)} className="py-1.5 text-[#e5e3dc]">
+                    Admin
+                  </Link>
+                  <Link to="/analytics" onClick={() => setMenuOpen(false)} className="py-1.5 text-[#e5e3dc]">
+                    Analytics
+                  </Link>
+                </>
               )}
               <div className="flex items-center justify-between border-t border-[#2c303a] pt-3">
                 <span className="text-xs text-[#9ea3b0]">

@@ -124,12 +124,14 @@ export default function KitchenPage() {
   const totalPool = sum ? sum.total_responded + sum.not_responded : 0
   const coveragePct = totalPool > 0 ? Math.round((sum.total_responded / totalPool) * 100) : 0
   const confidencePct = fc ? Math.round((fc.confidence_score || 0) * 100) : 0
-  const todayLabel = new Intl.DateTimeFormat('en-IN', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date())
+  const [todayLabel] = useState(() =>
+    new Intl.DateTimeFormat('en-IN', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date())
+  )
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#10251d] px-4 py-6 text-[#f5f0e6] sm:px-6 sm:py-8 lg:px-10">

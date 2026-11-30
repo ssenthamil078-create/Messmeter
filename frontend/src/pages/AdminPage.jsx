@@ -32,13 +32,13 @@ export default function AdminPage() {
 
   const [meals, setMeals] = useState([])
   const [showMealForm, setShowMealForm] = useState(false)
-  const [mealForm, setMealForm] = useState({
+  const [mealForm, setMealForm] = useState(() => ({
     date: new Date().toISOString().split('T')[0],
     meal_type: 'lunch',
     dishes: 'Rice, Sambar, Poriyal, Curd',
     portions: 'Rice: 0.25 kg, Sambar: 0.15 L, Poriyal: 0.10 kg',
     cutoff_time: getInitialCutoff(3),
-  })
+  }))
   const [mealBusy, setMealBusy] = useState(false)
 
   const [error, setError] = useState('')
